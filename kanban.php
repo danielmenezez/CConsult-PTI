@@ -29,6 +29,8 @@ $col_config = [
     'em_andamento' => ['label' => 'Em andamento',  'class' => 'col-em_andamento'],
     'concluido'    => ['label' => 'Concluído',      'class' => 'col-concluido'],
 ];
+
+$total_processos = count($processos);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -54,6 +56,15 @@ $col_config = [
 </header>
 
 <main class="container kb-main">
+
+  <?php if ($total_processos === 0): ?>
+  <div class="kb-empty-global">
+    <div class="kb-empty-icon">&#128193;</div>
+    <h2>Nenhum processo encontrado</h2>
+    <p>Os processos aparecem aqui automaticamente quando clientes enviam documentos pelo painel.</p>
+    <a href="usuario.php" class="btn-back" style="display:inline-flex;margin-top:1rem;">&#8592; Voltar ao painel</a>
+  </div>
+  <?php else: ?>
   <div class="kb-board">
 
     <?php foreach ($colunas as $status_key => $items): ?>
@@ -82,7 +93,7 @@ $col_config = [
             <span>Criado <?php echo htmlspecialchars($proc['criado_em']); ?></span>
           </div>
 
-          <?php if ($proc['responsavel_nome']): ?>
+          <?php if (!empty($proc['responsavel_nome'])): ?>
             <div class="kb-card-assignee <?php echo $is_mine ? 'kb-mine' : ''; ?>">
               &#8594; <?php echo $is_mine ? 'Atribuído a mim' : htmlspecialchars($proc['responsavel_nome']); ?>
             </div>
@@ -125,6 +136,8 @@ $col_config = [
     <?php endforeach; ?>
 
   </div>
+  <?php endif; ?>
+
 </main>
 
 </body>

@@ -8,6 +8,15 @@ $services    = read_json_file(SERVICES_FILE);
 $clients     = array_values(array_filter($users, fn($u) => $u['perfil'] === 'cliente'));
 $all_uploads = read_json_file(UPLOADS_FILE);
 
+$upload_flash = null;
+if (isset($_GET['upload'])) {
+    if ($_GET['upload'] === 'ok') {
+        $upload_flash = ['type' => 'success', 'msg' => strip_tags($_GET['msg'] ?? 'Documento enviado com sucesso!')];
+    } elseif ($_GET['upload'] === 'erro') {
+        $upload_flash = ['type' => 'error', 'msg' => strip_tags($_GET['msg'] ?? 'Erro ao enviar o arquivo.')];
+    }
+}
+
 if ($user['perfil'] === 'admin') {
     $processos = read_json_file(PROCESSOS_FILE);
 
@@ -110,9 +119,17 @@ if ($user['perfil'] === 'admin') {
         <?php endif; ?>
 
         <label for="arquivo">Selecionar arquivo</label>
-        <input type="file" id="arquivo" name="arquivo" required>
+        <input type="file" id="arquivo" name="arquivo"
+               accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.odt,.ods,.png,.jpg,.jpeg,.gif"
+               required>
+        <p class="upload-hint">PDF, Word, Excel, CSV, imagem &mdash; máx. 10&nbsp;MB</p>
         <button type="submit">Enviar arquivo</button>
       </form>
+      <?php if ($upload_flash): ?>
+      <div class="flash <?php echo $upload_flash['type'] === 'success' ? 'success' : 'error'; ?>">
+        <?php echo htmlspecialchars($upload_flash['msg']); ?>
+      </div>
+      <?php endif; ?>
       <div id="upload-feedback" style="display:none"></div>
     </article>
 
