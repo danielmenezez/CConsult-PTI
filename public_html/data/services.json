@@ -1,0 +1,8 @@
+[
+    {"id": 1, "nome": "Imposto de Renda"},
+    {"id": 2, "nome": "Folha de Pagamento"},
+    {"id": 3, "nome": "Escrituração Contábil"},
+    {"id": 4, "nome": "Obrigações Acessórias"},
+    {"id": 5, "nome": "Departamento Pessoal"},
+    {"id": 6, "nome": "Outros"}
+]
