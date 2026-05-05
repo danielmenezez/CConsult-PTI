@@ -33,4 +33,77 @@ body{font-family:"DM Sans",sans-serif;background:var(--verde-claro-02);color:var
 .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:.9rem;border-bottom:1px solid #eef2ef}th{font-size:.92rem}td{font-size:.92rem;color:var(--texto-suave)}td a{color:var(--verde);font-weight:700;text-decoration:none}
 .info-card ul{padding-left:1.1rem;color:var(--texto-suave);line-height:1.7}.info-card li+li{margin-top:.25rem}
 .admin-users{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.user-chip{background:var(--bege);border:1px solid var(--borda);border-radius:999px;padding:.55rem .85rem;font-size:.88rem}.user-chip span{color:var(--verde);font-weight:700;margin-left:.35rem}
-@media (max-width: 900px){.grid-cards{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr}.dash-top h1{font-size:1.8rem}}
+/* ── Kanban access card ─────────────────────────────────── */
+.kanban-access-card{display:flex;flex-direction:column;gap:.6rem}
+.kanban-access-card h2{margin-bottom:.1rem}
+.kanban-access-card p{color:var(--texto-suave);font-size:.92rem;flex:1}
+.kanban-access-icon{font-size:1.6rem;color:var(--verde);margin-bottom:.25rem}
+.btn-kanban{display:inline-block;background:var(--verde);color:#fff;padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;text-align:center;font-size:.95rem;transition:background .15s}
+.btn-kanban:hover{background:var(--verde-escuro)}
+.kanban-mini-stats{display:flex;gap:.75rem;margin-top:.75rem;border-top:1px solid var(--borda);padding-top:.75rem}
+.kmi-stat{flex:1;text-align:center;border-radius:10px;padding:.5rem .25rem}
+.kmi-stat strong{display:block;font-size:1.5rem;font-weight:700}
+.kmi-stat span{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.kmi-aguardando{background:#fef3c7;color:#92400e}
+.kmi-em_andamento{background:#dbeafe;color:#1e40af}
+.kmi-concluido{background:#d1fae5;color:#065f46}
+
+/* ── Section title ──────────────────────────────────────── */
+.section-title{font-size:1.2rem;font-weight:700;margin-bottom:.85rem;color:var(--texto)}
+.clients-section{margin-top:1rem}
+
+/* ── Client cards grid ──────────────────────────────────── */
+.clients-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.client-card{padding:1.25rem}
+.client-card-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;padding-bottom:.85rem;border-bottom:1px solid var(--borda)}
+.client-avatar{width:42px;height:42px;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;flex-shrink:0}
+.client-info h3{font-size:.98rem;font-weight:700;margin-bottom:.2rem}
+.client-meta{color:var(--texto-suave);font-size:.82rem}
+
+/* ── Process list inside client card ────────────────────── */
+.process-list{display:flex;flex-direction:column;gap:.5rem}
+.process-item{border:1px solid var(--borda);border-radius:10px;overflow:hidden}
+.process-item-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem .85rem;background:var(--verde-claro-02);cursor:pointer;list-style:none;font-size:.9rem;gap:.5rem}
+.process-item-header::-webkit-details-marker{display:none}
+.process-name{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.process-badges{display:flex;align-items:center;gap:.4rem;flex-shrink:0}
+.status-badge{border-radius:999px;padding:.15rem .6rem;font-size:.78rem;font-weight:700;white-space:nowrap}
+.status-aguardando{background:#fef3c7;color:#92400e}
+.status-em_andamento{background:#dbeafe;color:#1e40af}
+.status-concluido{background:#d1fae5;color:#065f46}
+.doc-count{background:var(--borda);border-radius:999px;padding:.1rem .55rem;font-size:.78rem;font-weight:600;color:var(--texto-suave)}
+.process-docs{padding:.6rem .85rem .85rem}
+.proc-assignee{font-size:.83rem;color:#1e40af;margin-bottom:.5rem}
+.process-docs table{width:100%;border-collapse:collapse}
+.process-docs th,.process-docs td{text-align:left;padding:.55rem .4rem;font-size:.86rem;border-bottom:1px solid #eef2ef}
+.process-docs th{color:var(--texto-suave);font-size:.8rem;font-weight:600}
+.process-docs td{color:var(--texto-suave)}.process-docs td a{color:var(--verde);font-weight:700;text-decoration:none}
+
+/* ── Toast notification ─────────────────────────────────── */
+.toast{position:fixed;bottom:2rem;right:2rem;display:flex;align-items:center;gap:.85rem;padding:1rem 1.4rem;border-radius:16px;box-shadow:0 12px 40px rgba(6,24,0,.16);z-index:9999;opacity:0;transform:translateY(1rem) scale(.96);transition:opacity .28s ease,transform .28s ease;max-width:340px;pointer-events:none}
+.toast-show{opacity:1;transform:translateY(0) scale(1)}
+.toast-success{background:#fff;border-left:5px solid #10b981}
+.toast-error{background:#fff;border-left:5px solid #ef4444}
+.toast-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;flex-shrink:0}
+.toast-success .toast-icon{background:#d1fae5;color:#065f46}
+.toast-error   .toast-icon{background:#fee2e2;color:#991b1b}
+.toast-body{display:flex;flex-direction:column;gap:.15rem}
+.toast-title{font-size:.9rem;font-weight:700;color:var(--texto)}
+.toast-msg{font-size:.84rem;color:var(--texto-suave)}
+
+/* ── Shared helpers ─────────────────────────────────────── */
+.empty-msg{color:var(--texto-suave);padding:.4rem 0;font-size:.9rem}
+.upload-form select{padding:.9rem 1rem;border:1px solid var(--borda);border-radius:12px;font-family:inherit;font-size:1rem;background:#fff;color:var(--texto);cursor:pointer}
+
+/* ── List card (service groups) ─────────────────────────── */
+.list-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.client-filter select{background:#fff;border:1px solid var(--borda);color:var(--texto);padding:.5rem .85rem;border-radius:8px;font-family:inherit;font-size:.9rem;cursor:pointer}
+.service-group{border:1px solid var(--borda);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.service-header{display:flex;justify-content:space-between;align-items:center;padding:.85rem 1rem;background:var(--verde-claro);cursor:pointer;font-weight:700;font-size:.95rem;list-style:none;user-select:none}
+.service-header::-webkit-details-marker{display:none}
+.service-header::after{content:'▾';font-size:1.1rem;color:var(--verde);transition:transform .2s;display:inline-block}
+details[open] .service-header::after{transform:rotate(-180deg)}
+.badge{background:var(--verde);color:#fff;border-radius:999px;padding:.15rem .6rem;font-size:.8rem;font-weight:700;margin-left:.5rem}
+.upload-form select{padding:.9rem 1rem;border:1px solid var(--borda);border-radius:12px;font-family:inherit;font-size:1rem;background:#fff;color:var(--texto);cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2300856f' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+.empty-msg{color:var(--texto-suave);padding:.9rem 0}
+@media (max-width: 900px){.grid-cards{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr}.dash-top h1{font-size:1.8rem}.clients-grid{grid-template-columns:1fr}}

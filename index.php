@@ -31,6 +31,7 @@
 
           <?php if (current_user()): ?>
             <a href="usuario.php" class="btn-outline">PAINEL</a>
+            <a href="logout.php" class="btn-solid">SAIR</a>
           <?php else: ?>
             <a href="login.php" class="btn-outline">LOGIN</a>
             <a href="cadastro.php" class="btn-solid">CADASTRE-SE</a>
